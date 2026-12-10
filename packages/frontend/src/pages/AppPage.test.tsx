@@ -45,7 +45,9 @@ describe("bridge collection layout", () => {
     const html = render("/bridges/bedroom");
     expect(html).toContain('class="ha-plus-collection-host"');
     expect(html).toMatch(/<label for="bridge-navigation">Bridges<\/label>/);
-    expect(html).toMatch(/<option value="bedroom" selected="">Bedroom<\/option>/);
+    expect(html).toMatch(
+      /<option value="bedroom" selected="">Bedroom<\/option>/,
+    );
     expect(html).toContain("Living room");
     expect(html).toMatch(/aria-current="page"[^>]*href="\/bridges\/bedroom"/);
     expect(html).toMatch(/ha-plus-collection-create[\s\S]*Create New Bridge/);
