@@ -10,7 +10,6 @@ import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import ListSubheader from "@mui/material/ListSubheader";
-import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
@@ -105,7 +104,7 @@ export const EndpointList = ({ endpoint }: EndpointListProps) => {
               },
             }}
           />
-          <Paper variant="outlined" sx={muiStyles.scrollableList}>
+          <Box sx={muiStyles.scrollableList}>
             {groupedDevices.length === 0 ? (
               <Typography color="text.secondary" sx={muiStyles.emptyList}>
                 {t("no_devices_match_query", { query })}
@@ -143,7 +142,7 @@ export const EndpointList = ({ endpoint }: EndpointListProps) => {
                 ))}
               </List>
             )}
-          </Paper>
+          </Box>
         </Stack>
       </Grid>
       <Grid size={{ xs: 12, md: 7 }}>

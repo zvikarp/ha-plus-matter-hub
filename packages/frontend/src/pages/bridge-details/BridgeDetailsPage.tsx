@@ -1,9 +1,9 @@
 import { muiStyles } from "@ha-plus/ui/mui";
 import { useLocalizer } from "@ha-plus/ui/react";
-import { ContentCard } from "@ha-plus/ui/react-mui";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
@@ -29,12 +29,13 @@ import { BridgeMoreMenu } from "./BridgeMoreMenu.tsx";
 const MemoizedBridgeDetails = memo(BridgeDetails);
 const MemoizedEndpointList = memo(EndpointList);
 
-export const BridgeDetailsPage = () => {
+export const BridgeDetailsPage = ({ id }: { id?: string } = {}) => {
   const t = useLocalizer(messages);
 
   const dispatch = useAppDispatch();
 
-  const { bridgeId } = useParams() as { bridgeId: string };
+  const params = useParams();
+  const bridgeId = id ?? (params.bridgeId as string);
 
   const timerCallback = useCallback(() => {
     dispatch(loadDevices(bridgeId));
@@ -78,14 +79,14 @@ export const BridgeDetailsPage = () => {
   }
 
   return (
-    <ContentCard
-      title={
-        <>
-          {bridge.name} <BridgeStatusIcon status={bridge.status} />
-        </>
-      }
-      actions={<BridgeMoreMenu bridge={bridgeId} bridgeName={bridge.name} />}
-    >
+    <Stack spacing={2} component="section">
+      <Box sx={muiStyles.wrappedActions}>
+        <Typography component="h1" variant="h5">
+          {bridge.name}
+        </Typography>
+        <BridgeStatusIcon status={bridge.status} />
+        <BridgeMoreMenu bridge={bridgeId} bridgeName={bridge.name} />
+      </Box>
       <BridgeStatusHint status={bridge.status} reason={bridge.statusReason} />
 
       <MemoizedBridgeDetails bridge={bridge} />
@@ -108,6 +109,7 @@ export const BridgeDetailsPage = () => {
             {t("refresh_now")}
           </Button>
         </Box>
+        <Divider />
 
         {(!devicesInitialized || devicesLoading) && !devices ? (
           <PageLoading label={t("loading_exposed_devices")} />
@@ -133,6 +135,6 @@ export const BridgeDetailsPage = () => {
           />
         )}
       </Stack>
-    </ContentCard>
+    </Stack>
   );
 };

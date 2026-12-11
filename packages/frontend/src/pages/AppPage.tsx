@@ -8,6 +8,7 @@ import {
   Link,
   NavLink,
   Outlet,
+  useLocation,
   useMatch,
   useNavigate,
   useOutletContext,
@@ -26,8 +27,13 @@ export const AppPage = () => {
   const { embedded = false } = useOutletContext<{ embedded?: boolean }>() || {};
   const { content: bridges } = useBridges();
   const match = useMatch("/bridges/:bridgeId/*");
+  const { pathname, state } = useLocation();
   const selected = bridges?.find(
-    (bridge) => bridge.id === match?.params.bridgeId,
+    (bridge) =>
+      bridge.id ===
+      (pathname === navigation.createBridge
+        ? state?.bridgeId
+        : match?.params.bridgeId),
   );
 
   useEffect(() => {
@@ -35,7 +41,11 @@ export const AppPage = () => {
   }, [dispatch]);
 
   const createButton = () => (
-    <Link className="ha-plus-create-button" to={navigation.createBridge}>
+    <Link
+      className="ha-plus-create-button"
+      to={navigation.createBridge}
+      state={{ bridgeId: selected?.id }}
+    >
       <Add fontSize="small" />
       {t("create_new_bridge")}
     </Link>
@@ -48,7 +58,6 @@ export const AppPage = () => {
       <style>{collectionLayoutStyles}</style>
       <nav className="ha-plus-collection-nav" aria-label={t("bridges")}>
         <div className="ha-plus-collection-items">
-          <h2>{t("bridges")}</h2>
           {bridges?.map((bridge) => (
             <NavLink
               className="ha-plus-collection-item"
@@ -93,6 +102,7 @@ export const AppPage = () => {
             <Button
               component={Link}
               to={navigation.createBridge}
+              state={{ bridgeId: selected?.id }}
               fullWidth
               startIcon={<Add fontSize="small" />}
               variant="contained"
