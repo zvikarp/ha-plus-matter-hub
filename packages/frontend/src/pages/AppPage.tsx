@@ -2,6 +2,7 @@ import { collectionLayoutStyles } from "@ha-plus/ui/collections";
 import { useLocalizer } from "@ha-plus/ui/react";
 import Add from "@mui/icons-material/Add";
 import HubOutlined from "@mui/icons-material/HubOutlined";
+import Button from "@mui/material/Button";
 import { useEffect } from "react";
 import {
   Link,
@@ -88,7 +89,17 @@ export const AppPage = () => {
               </select>
             </>
           )}
-          {createButton()}
+          <div className="ha-plus-collection-create">
+            <Button
+              component={Link}
+              to={navigation.createBridge}
+              fullWidth
+              startIcon={<Add fontSize="small" />}
+              variant="contained"
+            >
+              {t("create_new_bridge")}
+            </Button>
+          </div>
         </div>
         <main className="ha-plus-collection-content">
           <Outlet />
